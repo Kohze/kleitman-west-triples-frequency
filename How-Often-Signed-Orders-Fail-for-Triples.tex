@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}How often signed orders fail for triples}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,7 +40,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -479,10 +479,10 @@ proving the strengthened induction statement and the theorem.
 \end{proof}
 
 \section{Checks and limitations}
-For the top-level comparison \href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/checks/frequency.py}{\texttt{frequency.py}} evaluates
+For the top-level comparison \href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/checks/frequency.py}{\texttt{frequency.py}} evaluates
 the nonrecursive formula in both orientations by integer binary
 search for the row indices. It compares with
-\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/checks/triples.py}{\texttt{triples.py}}, the implementation of the companion
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/checks/triples.py}{\texttt{triples.py}}, the implementation of the companion
 recurrence. On all $124944$ representatives from dimension
 four through fifty the two answers agree. In $1887$ cases they
 beat the signed recursion. This is a comparison of constructive
@@ -494,7 +494,7 @@ the larger lexicographic value $L_{B+j-2}(t)$ in place of
 $P_3(B-1,j,t)$. This gives $363690$ integer comparisons with
 $6\le B\le69$, checking the start, middle and last position
 of each sampled row. Lean 4.34.1 checks $13$ declarations in
-\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/lean/TripleFrequency.lean}{\texttt{TripleFrequency.lean}}, including the extra slot,
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/lean/TripleFrequency.lean}{\texttt{TripleFrequency.lean}}, including the extra slot,
 pairing of opposite positions, absorption, polynomial expansions
 and the phase bound. The asymptotic arguments, compression
 and complete theorems remain written proofs.
@@ -507,10 +507,10 @@ uniformity for growing rank.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/How-Often-Signed-Orders-Fail-for-Triples.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/How-Often-Signed-Orders-Fail-for-Triples.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -522,13 +522,11 @@ OpenAI Codex contributed substantially to the mathematical development, checking
 maximal number of adjacent pairs of edges}}, Acta Math. Acad.
 Sci. Hungar. \textbf{32} (1978), 97--120.
 \bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
-at positive density in the Kleitman--West problem}, companion
-preprint, 30 December 2026.
+at positive density in the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-dense-recursion/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
-of signed orders at positive density}, companion preprint,
-30 December 2026.
+of signed orders at positive density}, \href{https://github.com/Kohze/kleitman-west-repeated-failures/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Triples} R. Gounder and S. Schmidt, \emph{The Kleitman--West
-problem for triples}, companion preprint, 30 December 2026.
+problem for triples}, \href{https://github.com/Kohze/kleitman-west-triples/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Quadratic} R. Gounder and S. Schmidt,
 \href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{\emph{The Kleitman--West problem in a uniform quadratic range}},
 preprint, version 1.0.0, 30 December 2026.

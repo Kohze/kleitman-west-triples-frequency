@@ -9,10 +9,10 @@ authors:
 - given-names: Samuel
   family-names: Schmidt
   affiliation: Vaionex Corporation, Cornell University
-version: 1.0.0
+version: 1.1.0
 date-released: '2026-12-30'
 repository-code: https://github.com/Kohze/kleitman-west-triples-frequency
-url: https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.0.0
+url: https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.1.0
 abstract: At rank three we give an asymptotic formula with an explicit positive constant
   for the number of sizes where every signed lexicographic segment loses. The order
   is n to the power 8/3. For each fixed rank r above three the lower bound is of order
@@ -36,5 +36,5 @@ preferred-citation:
     affiliation: Vaionex Corporation, Cornell University
   year: 2026
   month: 12
-  url: https://github.com/Kohze/kleitman-west-triples-frequency/releases/download/v1.0.0/How-Often-Signed-Orders-Fail-for-Triples.pdf
-  notes: Research preprint, version 1.0.0
+  url: https://github.com/Kohze/kleitman-west-triples-frequency/releases/download/v1.1.0/How-Often-Signed-Orders-Fail-for-Triples.pdf
+  notes: Research preprint, version 1.1.0

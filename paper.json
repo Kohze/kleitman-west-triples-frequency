@@ -26,21 +26,21 @@
   "pages": 7,
   "pdf": {
     "path": "How-Often-Signed-Orders-Fail-for-Triples.pdf",
-    "sha256": "2877d2a78af29a9405645886e53a80bf7448ecfeed3cbae62606c3aeee3dd1b8",
-    "bytes": 243331
+    "sha256": "e10b239abfaf2e323a8cf0de2f2645c9b30741f0aedc27cade5890e9c41eff02",
+    "bytes": 244105
   },
   "tex": {
     "path": "How-Often-Signed-Orders-Fail-for-Triples.tex",
-    "sha256": "24c81d8fd37fe145e79fb5c017ee27b6af7151ab23be9ff416c71d7cce5765aa",
-    "bytes": 24503
+    "sha256": "2b84539cc0dd7c7256c1a5da4549b5191977064239f4b33944d0bb4179b9a1a9",
+    "bytes": 24777
   },
-  "pdf_url": "https://github.com/Kohze/kleitman-west-triples-frequency/releases/download/v1.0.0/How-Often-Signed-Orders-Fail-for-Triples.pdf",
-  "tex_url": "https://github.com/Kohze/kleitman-west-triples-frequency/releases/download/v1.0.0/How-Often-Signed-Orders-Fail-for-Triples.tex",
+  "pdf_url": "https://github.com/Kohze/kleitman-west-triples-frequency/releases/download/v1.1.0/How-Often-Signed-Orders-Fail-for-Triples.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-triples-frequency/releases/download/v1.1.0/How-Often-Signed-Orders-Fail-for-Triples.tex",
   "repository": "https://github.com/Kohze/kleitman-west-triples-frequency",
-  "source_directory": "https://github.com/Kohze/kleitman-west-triples-frequency/tree/v1.0.0/",
+  "source_directory": "https://github.com/Kohze/kleitman-west-triples-frequency/tree/v1.1.0/",
   "citation": "How-Often-Signed-Orders-Fail-for-Triples.bib",
-  "release": "https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.0.0",
-  "version": "v1.0.0",
+  "release": "https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.1.0",
+  "version": "v1.1.0",
   "status": "preprint",
   "resource_type": "report",
   "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
@@ -49,14 +49,16 @@
     "TripleFrequency": 13
   },
   "lean_sources": [
-    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/lean/TripleFrequency.lean"
+    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/lean/TripleFrequency.lean"
   ],
   "computations": [
-    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/checks/frequency.py",
-    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/checks/triples.py"
+    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/checks/frequency.py",
+    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/checks/triples.py"
   ],
   "evidence": [
-    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/evidence/frequency.json",
-    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/evidence/lean.txt"
-  ]
+    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/evidence/frequency.json",
+    "https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.1.0/evidence/lean.txt"
+  ],
+  "changes": "Pins the companion results used in the local and frequency arguments to their revised editions.",
+  "previous_release": "https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.0.0"
 }
