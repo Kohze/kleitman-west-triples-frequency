@@ -1,0 +1,19 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+cedeb9ea025e4f7e346977d4d7a41fe2bdb3337671674ffd8a2e6cf134b2df76  TripleFrequency.lean
+'TripleFrequency.shiftBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.oppositePositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.strictCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.twoSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.plusExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.minusExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.roundedPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.roundedMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.phaseBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.phaseChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TripleFrequency.scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.TripleFrequency
+Exit status 0

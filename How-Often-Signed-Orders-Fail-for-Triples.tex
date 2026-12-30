@@ -1,0 +1,538 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={How often signed orders fail for triples}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}How often signed orders fail for triples}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bad}{\mathcal B}
+\title{\vspace{-30pt}\bfseries\color{ink}How often signed orders fail for triples}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F_r(n)$ count the sizes for which no signed lexicographic
+segment maximizes the number of edges in the Johnson graph
+$J(n,r)$. We obtain $F_3(n)\sim c n^{8/3}$ with an explicit
+positive constant, and $F_r(n)=\Omega_r(n^{r-1/3})$ at every
+fixed rank $r\ge4$. For triples we reduce the recursion of a
+companion paper to a single split and determine exactly when
+two graph scores suffice near a complete family. The same
+local edge value governs subquadratic additions at every fixed
+rank at least three. The proofs use the companion estimates
+on dense recursion, signed failures and triples.
+\end{abstract}
+
+\section{Frequency of failures}
+A family of $r$-sets induces an edge for each pair with $r-1$
+common letters. Let $M_r(n,m)$ be the largest induced edge
+count at size $m$ on $[n]$. A signed lexicographic order fixes
+an order of the membership coordinates and a preferred bit at
+each of them. A size is bad if no initial segment of such an
+order has $M_r(n,m)$ edges. Write $F_r(n)$ for the number of
+bad sizes in $0\le m\le\binom nr$. Complementing the vertex
+family and reversing the order preserves badness by regularity.
+
+Put
+\[
+ c_0=\frac{3}{8\sqrt[3]{4}}\int_0^1(1-z^2)^{1/3}\,dz,\quad
+ a_r=2^{-1/r},
+\qquad
+\]
+\[
+ \lambda_3=\frac34(1-a_3^{8/3})c_0,\quad
+ \lambda_r=\frac{2(1-a_r^{r-1/3})}{r-1/3}\lambda_{r-1}
+ \quad(r\ge4).
+\]
+\begin{theorem}\label{freq}
+As $n\to\infty$,
+\[
+ F_3(n)\sim\lambda_3 n^{8/3},\qquad
+ \liminf_{n\to\infty}\frac{F_r(n)}{n^{r-1/3}}\ge\lambda_r
+ \quad\text{for every fixed }r\ge4 .
+\]
+\end{theorem}
+Theorem~\ref{freq} concerns failure of every signed order.
+It is consistent with the existence of an optimal signed segment
+for a proportion tending to one of all sizes \cite{Dense}.
+The work in \cite{Rows} counted wins of a particular construction
+in fixed rank at least four. Here the exact count at rank three
+uses the fact that a signed order may fill a whole triple star
+before continuing, an extra possibility that changes the analysis.
+
+\section{The local problem}
+Put $C(x)=x(x-1)/2$. For disjoint sets $A,E$ of inner and
+exterior letters with $|A|=B+r-2$, $|E|=d$, let
+$\cl A=\binom Ar$. For $Y$ a family of $y$ words outside
+$\cl A$, let $z$ count words with at least two exterior letters.
+Write
+\[
+ \Phi(Y)=e(Y)-(B-1)z,\qquad
+ P_r(B,d,y)=\max_{|Y|=y}\Phi(Y).
+\]
+The complete family extended by $Y$ has $e(\cl A)+(B-1)y+\Phi(Y)$
+edges, since a word with one exterior letter has $B-1$ neighbors
+in $\cl A$.
+
+Let $K(C(b)+u)=C(b)(b-2)+(b-1)u+C(u)$ for $0\le u<b$.
+This counts adjacent edge pairs of a quasi-complete graph.
+Define
+\begin{align*}
+ L_B(y)&=K(C(B+1)-y)+(B-1)(2y-C(B+1)),\\
+ H_B(j)&=Bj+C(j),\qquad
+ G_B(y)=K(C(B)+y)-C(B)(B-2)-(B-1)y .
+\end{align*}
+Thus $L_B$ is the ordinary lexicographic score on $B+1$ points.
+The number $G_B$ uses a clique on $B$ points and additional
+edges in quasi-complete order. If $y\le H_B(d)$ this is
+feasible on $B+d$ points. We also evaluate $G_B$ as a number
+when the construction would require more exterior letters.
+
+\begin{theorem}\label{local}
+Fix $r\ge3$. Let $B\to\infty$, $1\le d\le B/3$ and
+$0\le y=o(B^2)$. Eventually
+\[
+ P_r(B,d,y)=P_3(B,d,y)\le\max\{L_B(y),G_B(y)\}.
+\]
+Equality with the maximum holds when $y\le H_B(d)$. At all
+these parameters, including $y>H_B(d)$, $P_r(B,d,y)$ equals
+the largest of $L_B(y)$ and the following scores:
+\begin{equation}\label{onesplit}
+ G_B(s)+2t+\max\{L_{B-1}(t),G_{B-1}(t)\}.
+\end{equation}
+Use integers $s+t=y$, $t\ge0$, $s\le H_B(d)$, with
+$j\ge2$ defined by $H_B(j)\le s<H_B(j+1)$, and
+$t\le H_{B-1}(j-1)$.
+\end{theorem}
+All eventual assertions are sequential. The unrestricted
+problem and this local problem agree after subtracting the base
+score when the complete size has density at least $1/2+\eps$
+for fixed $\eps>0$, by the nesting theorem of \cite{Rows}.
+At a limiting tie one must consider both orientations.
+
+\section{Reducing additions at higher ranks to triples}
+\begin{lemma}\label{rank}
+In the range of Theorem~\ref{local}, $P_r(B,d,y)=P_3(B,d,y)$.
+\end{lemma}
+\begin{proof}
+Prescribing a fixed set of $r-3$ inner letters in every added
+word gives the lower bound. After erasing those letters the
+remaining inner ground set has $B+1$ letters, and both
+adjacency and the penalty are unchanged.
+
+For the other direction, order the inner letters first and
+shift $\cl A\cup Y$ to an optimum closed under every possible
+decrease of a letter. This retains $\cl A$ and does not decrease
+edges \cite[Lemma 3.1]{Zeng}. A word with at least three exterior
+letters would force $\Omega(B^2)$ words by keeping one exterior
+letter, filling all but two remaining positions with fixed inner
+letters, and varying the last two. Hence every added word has
+one or two exterior letters.
+
+The words with just exterior letter $i$ form a link $X_i$ of
+rank $r-1$ on $A$. Order the exterior labels so these links
+are nested decreasingly, as they are after shifting.
+Call a word with exterior pair $i,j$ and inner $(r-2)$-set
+$U$ a center. Then all $B$ extensions of $U$ by an inner letter
+belong to each of $X_i,X_j$ by shifting. A center has exactly
+$2B$ contacts with the single-exterior words.
+
+List all $(r-2)$-sets occurring as full rows in the links,
+in decreasing order of the number of links in which their row
+is full. By nesting the rows full in $X_i$ form a prefix,
+say of length $b_i$. We have $\max b_i=o(B)$. Indeed any $b$
+full rows use at least $bB-C(b)$ words, because different rows
+meet in at most one word. Taking even a small positive fraction
+of $B$ rows contradicts the size bound.
+
+Replace each $X_i$ by the ordinary lexicographic segment of
+its size, using a common order of $A$. The uniform quadratic
+theorem \cite[Theorem 1]{Quadratic} applies since the row
+length is $B$ and $y=o(B^2)$. The internal edge count does
+not decrease. The contacts between links remain the smaller
+of their sizes. Every new link contains its first $b_i$ full
+rows, which have total size $b_iB-C(b_i)$. All its words
+contain the first $r-3$ inner letters, since the first $C(B+1)$
+words do. Map the listed inner sets, in order, to the cores of
+these successive rows and replace each center using this map.
+Its two prescribed full rows still exist. Two centers with
+the same inner set retain their adjacency relation. Two with
+different inner sets can be adjacent only if their exterior pairs
+are equal. In that case the new inner sets differ by one
+exchange, so no adjacency is lost. We may erase the first
+$r-3$ letters from every added word to obtain the desired
+upper bound.
+\end{proof}
+
+\section{Replacing a split by one graph}
+We specify the facts used from the triples recurrence
+\cite[Sections 3--5]{Triples}. In the range of
+Theorem~\ref{local} at rank three, suppose $P_3(B,d,y)>L_B(y)$.
+There is an optimal arrangement of the single-exterior links
+as nested ordinary graph segments with a total of $Q$ complete
+rows and at most one partial row. The columns of the diagram
+are indexed by the exterior labels and their heights equal
+their numbers of complete rows. Let $T$ count positive columns
+and $h=Q-T$. The centers, namely the words with two exterior
+letters, number $z$. The comparison with a single link gives
+\[
+ T\ge h+2,\qquad z>(T-1)h .
+\]
+For the first inner letter let $s$ count the added words using
+it, and $t=y-s$. Counting the remaining complete rows, partial
+row and centers gives
+\begin{equation}\label{input}
+ s\ge TB+z-C(h),\qquad t\le H_{B-1}(h+1).
+\end{equation}
+The graph on the first inner letter has at most the
+quasi-complete score, and each other triple has at most three
+contacts with this graph. If $j$ is the completed row count of
+$s$ as in Theorem~\ref{local}, the recursive upper bound is
+\begin{equation}\label{start}
+ P_3(B,d,y)\le G_B(s)+2t+P_3(B-1,j,t).
+\end{equation}
+For precision, in \cite{Triples} the initial bound uses $d$ in
+the last term. The local recurrence there is independent of
+the letter budget once $t\le H_{B-1}(j)$ and $j\le d$.
+The proof of its local theorem allows any initial ratio
+$d/B$ bounded strictly below $7/20$ by its logarithmic-depth
+argument. Thus it applies also at $(B-1,d,t)$ here.
+
+A useful strengthening comes from the integrality of $z$.
+Indeed
+\begin{equation}\label{extra}
+ s\ge (h+2)B+(h+1)h+1-C(h)=H_B(h+2).
+\end{equation}
+Thus $j\ge h+2$ and $t\le H_{B-1}(j-1)$.
+Also $j=o(B)$ since $s=o(B^2)$.
+
+\begin{lemma}\label{absorb}
+For $j\ge2$ in \eqref{extra} one has
+\[
+ G_B(s)+2t+P_3(B-1,j,t)
+ \le G_B(s+t)-\frac{j-2}{2}\,t.
+\]
+\end{lemma}
+\begin{proof}
+By dropping the penalty and applying the uniform quadratic
+theorem on $B+j$ letters in rank three,
+\[
+ P_3(B-1,j,t)\le M_3(B+j,t)=L_{B+j-2}(t).
+\]
+Here $t=o(B^2)$, so the size condition holds. The first
+$j-1$ rows on the right have capacity
+\[
+ (j-1)(B+j-2)-C(j-1)=H_B(j-1)\ge t .
+\]
+Write their nonincreasing occupied lengths as $l_i$ for
+$0\le i\le j-2$, using zeros as needed. The score is
+$\sum_i(C(l_i)+2i l_i)$.
+
+Take the graph for $G_B(s)$, consisting of a complete graph on
+$B+j$ vertices and possibly some more edges at one vertex.
+Adjoin a fresh vertex for each nonzero $l_i$ and join it to
+$l_i$ points of the clique, using nested neighborhoods. The
+additional edges in the graph yield at least
+\[
+ jt+\sum_i\big(C(l_i)+i l_i\big)
+\]
+more in the adjusted score. Each new edge has $B+j-1$ contacts
+inside the old clique and the adjustment subtracts $B-1$.
+We ignore contacts with the possible old partial row. The
+quasi-complete score at $s+t$ dominates the resulting value
+by Ahlswede and Katona \cite{AK}. Indeed only $o(B)$ extra
+points were used, so the graph density tends to one and the
+complement is in the sparse quasi-star range
+\cite[Lemma 4]{Triples}. Extra points here are only for a
+numerical comparison. Finally
+$\sum_i i l_i\le(j-2)t/2$ by pairing opposite positions.
+Subtraction proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+By Lemma~\ref{rank} work at rank three. The single link gives
+$L_B(y)$. If this is beaten, \eqref{start} and
+Lemma~\ref{absorb} give the upper bound $G_B(y)$. When
+$y\le H_B(d)$ this score is attainable by using one inner
+point together with a quasi-complete graph extending the
+clique on the remaining inner points. This proves the first
+assertions. For \eqref{onesplit}, note that the smaller
+instance on the right of \eqref{start} has
+$t\le H_{B-1}(j-1)$ and $j=o(B)$. It is therefore covered by
+the equality assertion just proved. Conversely every score in
+\eqref{onesplit} is attained by choosing the graph on the
+first letter with $j$ complete exterior points, and using
+only these points in the smaller construction. Each remaining
+triple sees all three possible pairs in the graph link, exactly
+as in \cite[Lemma 2]{Triples}. This proves the claim.
+\end{proof}
+
+\paragraph{A nonrecursive form of the triples result.}
+In the all-sizes recurrence of \cite{Triples} one may, for
+sufficiently large dimensions, replace each top-level exterior
+value by the best single graph link and the options
+\eqref{onesplit}. For a smaller link use the indicated ordinary
+segment or quasi-complete extension, retaining only terms where
+the displayed constructions fit. This gives lower bounds at
+every dimension. In the proof of the all-sizes theorem there,
+a single graph link suffices in the interior and at the upper
+end of a binomial interval. The only other case is the lower
+end, where Theorem~\ref{local} applies. Thus the global
+complementary comparison is unchanged.
+
+\section{When the graph construction defeats signed orders}
+\begin{lemma}\label{signed}
+At rank three let $k=B+1$, $N=\binom k3$, $n=k+d$,
+$V=\binom n3$. Suppose $N/V\ge1/2+\eps$ with $\eps>0$ fixed,
+$y=o(B^2)$ and
+\[
+ 3B<y\le H_B(d),\qquad G_B(y)>L_B(y).
+\]
+For all sufficiently large $n$, $N+y$ is bad unless $y=H_B(i)$
+for some integer $i$. At those completed sizes it is good.
+\end{lemma}
+\begin{proof}
+Nesting \cite{Rows} and Theorem~\ref{local} give the optimal
+exterior score $G_B(y)$. If $y=H_B(i)$, prefer zero outside the
+$k+i$ used positions. Next prefer one at the first inner
+letter, filling its entire star, then zero on the $i$ exterior
+positions. The resulting signed segment gives exactly the
+graph construction.
+
+Suppose a signed optimizer exists. By nesting it contains a
+complete family on $k$ letters. While there are at least two
+remaining exterior letters the segment fits in the zero branch
+since $y<C(k)$. A zero preference must then be at an exterior
+point. A first preference for one always fills its branch
+because $N$ has order $n^3$. It cannot be at an exterior
+letter since that gives at least $C(k)$ exterior words.
+If just one exterior letter remains, the entire family is
+already confined to one link beyond the complete family,
+which gives at most $L_B(y)$ by the sparse graph comparison.
+Thus after possibly dropping some exterior letters a preference
+for one fills an inner star, say at $a$, with $D\ge2$ exterior
+labels still present. The number of added words through $a$
+is exactly $s=H_B(D)$, with $t=y-s$ left over.
+
+We justify using \eqref{start} with this prescribed point.
+In the reduced ground set the family is optimal for its exterior
+problem, since any improvement there is available on the original
+ground set. Its graph links already contain the entire star at
+$a$, and all $C(D)$ centers at $a$ are present. Shift with $a$
+first, all other inner letters next, then exterior letters.
+The complete inner family and the full star are retained.
+In the graph replacement and partial-row consolidation of
+\cite[Section 3]{Triples}, keep $a$ first. Each link has at
+least one full row, and neither operation decreases that
+number in any link or discards a center. Thus the optimizer
+used in the diagram argument still has the prescribed full
+star. In particular $T=D$ and $j=D$.
+
+It follows from \eqref{extra} and Lemma~\ref{absorb} that
+$t=0$ or $D=2$. In the latter case $t\le H_{B-1}(1)=B-1$,
+giving $y\le 2B+1+B-1=3B$. This is excluded. Thus $s=y$,
+as required.
+\end{proof}
+
+\section{Counting the failures}
+For fixed $B$ compare the two numerical functions independently
+of available letters. We recall the comparison underlying
+\cite[Section 7]{Rows}. For $y=o(B^2)$ let $x_-,x_+$ denote
+the smaller nonnegative and the nonnegative solutions,
+respectively, of
+\[
+ Bx_- - C(x_-)=y,\qquad Bx_+ + C(x_+)=y .
+\]
+With $u=y/B^{5/3}$ and $\psi(x)=\{x\}(1-\{x\})$, for $u$
+in any fixed compact subinterval of $(0,\infty)$,
+\begin{equation}\label{phase}
+ 2(G_B(y)-L_B(y))/B^2=\psi(x_-)-\psi(x_+)-u^3+o(1).
+\end{equation}
+The proof in \cite{Rows} is stated through $u=1$, and the
+same Taylor estimate applies on bounded intervals. There the
+joint fractional parts are shown to be equidistributed on
+each fixed positive subinterval of $u$ by integrating the
+nonzero Fourier modes. This statement concerns the numerical
+scores only and has no rank hypothesis. Consequently
+\begin{equation}\label{number}
+ \#\{1\le y\le B^{5/3}:G_B(y)>L_B(y)\}
+ =(c_0+o(1))B^{5/3}.
+\end{equation}
+Indeed the coefficient is the integral of the positive cube
+root of $\psi(v)-\psi(w)$ where it is positive in the unit
+square. Substituting $|1-2v|,|1-2w|$ gives the stated $c_0$.
+
+We also need to exclude strict wins beyond this range. If
+$y/B^{5/3}\to\infty$ but $y=o(B^2)$, one has
+\begin{equation}\label{far}
+ 2(G_B(y)-L_B(y))=-y^3/B^3+O(B^2+y+y^5/B^7)<0
+\end{equation}
+eventually. To see the estimate, the completed-row doubled
+polynomials at $x=x_\pm$ are $B^2x+2Bx^2+x^3$ for the plus
+sign and $B^2x+Bx^2-x^3$ for the minus sign, up to $O(y)$.
+Rounding and including the last partial row costs $O(B^2)$.
+Replacing the two roots by those of $Bx\pm x^2/2=y$ costs
+$O(y)$, since the argument change is $O(y/B^2)$.
+The difference of the two resulting polynomials is
+$B^3((1+2v)^{3/2}-(1-2v)^{3/2}-6v)$ for $v=y/B^2$.
+Expansion at zero gives \eqref{far}. Together with
+$\psi\le1/4$ in \eqref{phase}, this excludes all strict wins
+with $B^{5/3}\le y=o(B^2)$ along any sequence.
+
+\begin{proof}[Proof of Theorem~\ref{freq} at rank three]
+For the upper bound we claim that for every fixed $\eta>0$,
+eventually each bad size, in at least one of its complementary
+orientations, has the form
+\[
+ \binom k3+y,\qquad k\ge(a_3-\eta)n,\quad
+ 1\le y\le B^{5/3},\quad G_B(y)>L_B(y),\qquad B=k-1.
+\]
+Otherwise take a violating sequence. Use the orientation and
+subsequence in the proof of the all-sizes theorem of
+\cite{Triples}. It gives $k/n\to a\ge a_3$. In the interior
+of a binomial interval or at its upper end that proof provides
+an optimal single graph link. Either graph optimum is signed
+by Ahlswede and Katona \cite{AK}. Extending its order by
+zero preferences outside the complete family gives a signed
+segment, contrary to badness. At the lower end $y=o(B^2)$
+and nesting holds in the chosen orientation. A single link
+achieves $L_B(y)$, so Theorem~\ref{local} forces $G_B(y)>L_B(y)$,
+even if the latter construction does not fit. The preceding
+estimates prove the claim.
+
+For a lower bound take $k/n$ in $[a_3+\eta,1-\eta]$.
+Here $d$ is linear and all sizes in \eqref{number} fit.
+Discard the first $3B$ positions and the $O(B^{2/3})$ completed
+sizes. Lemma~\ref{signed} gives badness for every remaining
+strict win, with uniformity by subsequence extraction. These
+intervals are disjoint since successive starts differ by
+$C(k)$. They lie above half and can also be complemented.
+Using \eqref{number}, summing by Riemann sums and letting
+$\eta$ tend to zero squeezes the coefficient to
+\[
+ 2c_0\int_{a_3}^1 x^{5/3}\,dx=\lambda_3.
+\]
+\end{proof}
+
+\begin{proof}[Higher ranks]
+We give the induction with an interior restriction so that
+no error estimate near zero density is needed. Write
+$F_r(n;\delta)$ for the count restricted to densities in
+$[\delta,1-\delta]$. The preceding lower bound also proves
+\[
+ \lim_{\delta\downarrow0}\liminf_{n\to\infty}
+ F_3(n;\delta)/n^{8/3}\ge\lambda_3 .
+\]
+Suppose the corresponding statement holds at rank $r-1$.
+Fix a small $\eta>0$ and take $k/n$ in
+$[a_r+\eta,1-\eta]$. For every bad size $t$ at rank $r-1$
+on $k$ points with density between $\delta$ and $1-\delta$,
+the size $\binom kr+t$ is bad at rank $r$ for large $n$.
+Indeed by \cite[Theorem 1]{Dense} every optimizer consists of
+a complete family and an optimal link. Restricting a signed
+order to the words of the link fixes some coordinates and
+leaves a signed order on the others, preserving the initial
+segment property. This contradicts badness of $t$.
+
+All these sizes have density bounded away from half and one
+for fixed $\eta$. Count also their complements. For any
+$\gamma>0$ choose $\delta$ small and then the ground sizes
+large to give at least $(\lambda_{r-1}-\gamma)k^{r-4/3}$
+choices of $t$ by induction. Sum over $k$, then let
+$\gamma,\eta$ decrease to zero, allowing the outer density
+restriction to decrease as well. This gives
+$2\lambda_{r-1}\int_{a_r}^1 x^{r-4/3}\,dx=\lambda_r$,
+proving the strengthened induction statement and the theorem.
+\end{proof}
+
+\section{Checks and limitations}
+For the top-level comparison \href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/checks/frequency.py}{\texttt{frequency.py}} evaluates
+the nonrecursive formula in both orientations by integer binary
+search for the row indices. It compares with
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/checks/triples.py}{\texttt{triples.py}}, the implementation of the companion
+recurrence. On all $124944$ representatives from dimension
+four through fifty the two answers agree. In $1887$ cases they
+beat the signed recursion. This is a comparison of constructive
+bounds at finite dimensions. Their eventual optimality does
+not certify all these individual maxima.
+
+The script also checks the bound in Lemma~\ref{absorb} with
+the larger lexicographic value $L_{B+j-2}(t)$ in place of
+$P_3(B-1,j,t)$. This gives $363690$ integer comparisons with
+$6\le B\le69$, checking the start, middle and last position
+of each sampled row. Lean 4.34.1 checks $13$ declarations in
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/lean/TripleFrequency.lean}{\texttt{TripleFrequency.lean}}, including the extra slot,
+pairing of opposite positions, absorption, polynomial expansions
+and the phase bound. The asymptotic arguments, compression
+and complete theorems remain written proofs.
+
+For ranks above three the induction counts failures inherited
+through a dense optimal link. Other sources of failure could
+change the leading constant or order. The proof gives no
+uniformity for growing rank.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-triples-frequency/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/How-Often-Signed-Orders-Fail-for-Triples.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-triples-frequency/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{AK} R. Ahlswede and G. O. H. Katona,
+\href{https://real.mtak.hu/21103/1/paper_37.pdf}{\emph{Graphs with
+maximal number of adjacent pairs of edges}}, Acta Math. Acad.
+Sci. Hungar. \textbf{32} (1978), 97--120.
+\bibitem{Dense} R. Gounder and S. Schmidt, \emph{Exact recursion
+at positive density in the Kleitman--West problem}, companion
+preprint, 30 December 2026.
+\bibitem{Rows} R. Gounder and S. Schmidt, \emph{Repeated failures
+of signed orders at positive density}, companion preprint,
+30 December 2026.
+\bibitem{Triples} R. Gounder and S. Schmidt, \emph{The Kleitman--West
+problem for triples}, companion preprint, 30 December 2026.
+\bibitem{Quadratic} R. Gounder and S. Schmidt,
+\href{https://github.com/Kohze/kleitman-west-uniform-quadratic-range/releases/tag/v1.0.0}{\emph{The Kleitman--West problem in a uniform quadratic range}},
+preprint, version 1.0.0, 30 December 2026.
+\bibitem{Zeng} J. Zeng, \emph{Uniform asymptotics for the Kleitman--West
+problem}, \href{https://arxiv.org/abs/2611.05162}{arXiv:2611.05162}.
+\end{thebibliography}
+\end{document}
